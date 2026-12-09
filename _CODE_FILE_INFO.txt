@@ -1,0 +1,67 @@
+important files:
+
+Aravinds_case_study_codes
+    - The original codes that can reproduce the results of case studies from the source: "A. Babu et al., Gate teleportation-assisted routing for quantum algorithms,  Quantum Sci. Technol. 10,  035004 (2025)"
+    - Most of the work is continuation of these files. 
+
+teleported_gates_report.ipynb
+    - reports all the important results and findings from the summer 2026, analyzes the results of Q50
+    - download with q50_ouputs folder to get the data and images
+
+teleportation-Q50-DJ_only_one.py
+    - File used to run simulations and Q50 where the best connection is given
+    - Tries to find transpilation where the best connection is used only once, only replaces the last gate regardles of the amount of virtual cnot-gates the circuit has
+    - for the algorithm to work you need to define:
+        - high level coupling map 
+        - number of qubits
+        - the best virtual connection as start and end point
+        - data qubits
+        - auxiliary qubits
+        - benchmark circuit
+
+greedy-teleportation-Q50_one_use.py
+    - same as above but the greedy heuristic search algorithm is added and it searches the best connection from given virtual connections
+    - the best connection is then used to find the shortest auxiliary qubit path from the given auxiliary qubit list
+    - for the algorithm to work you need to define:
+        - high level coupling map 
+        - number of qubits
+        - possible virtual connections
+        - data qubits
+        - auxiliary qubits
+        - benchmark circuit
+    - Successfully tested on Q50
+
+greedy-teleportation-Q50-multipath.py
+    - This generalizes the file above, search algorithm can find more than one suitable connection
+    - filters out connections that cannot be implemented because the needed auxiliary qubits are already in use
+    - Tries to limit the usage of virtual connections, this condition can be changed to fit the needs of the algorithm
+    - replaces only the last gate
+
+get_calibration_data.py
+    - search the calibration data from the old jobs
+
+
+dj_q50.py
+    - runs the DJ-benchmark circuit, used as comparison to the teleportation protocol
+    - benchmark can be changed to any other
+
+
+longrange_cx_group2_test.py
+    - this was used to produce the results of long range cx-gate using gate teleportation
+    - change the qubit map to test different lengths
+
+
+cnot_forcepath_test5.py
+    - this was used to produce the results of long range cx-gate using swap based method
+    - change qubit map and give the coupling map path to force the circuit into taking the longer path
+
+optimization_q50.ipynb
+    - mainly used to search different topologies where virtual connections could help, can also visualize the topologies in the file
+
+
+noise_model_sim.ipynb
+    - file used to create and test different noisy simulations
+    - simulate the long range cx-gate with teleportation and swap method
+
+q50_outputs
+    - Q50 output files that are used in the report to visualize the different results
